@@ -12,6 +12,7 @@
 import {
   cpSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   rmSync,
@@ -60,10 +61,24 @@ function salinBerkas(nama) {
   cpSync(asal, join(target, nama), { recursive: true });
 }
 
+// Gate mensyaratkan berkas biasa saja — tidak ada symlink di app/ maupun
+// screenshots/. Periksa hasil salinan secara rekursif sebelum dossier ditulis.
+function tanpaSymlink(dir) {
+  for (const nama of readdirSync(dir)) {
+    const path = join(dir, nama);
+    if (lstatSync(path).isSymbolicLink()) {
+      throw new Error(`symlink tidak diizinkan: ${path}`);
+    }
+    if (lstatSync(path).isDirectory()) tanpaSymlink(path);
+  }
+}
+
 // Periksa hasil salinan sebelum dossier ditulis: index.html harus ada,
 // tangkapan layar harus 3 atau 4 berkas dan masing-masing di bawah batas,
 // supaya kegagalan ketahuan di sini, bukan di gate.
 function periksaHasil() {
+  tanpaSymlink(join(target, "app"));
+  tanpaSymlink(join(target, "screenshots"));
   const isiApp = readdirSync(join(target, "app"));
   if (!isiApp.includes("index.html")) {
     throw new Error("app/index.html tidak ada di keluaran");
