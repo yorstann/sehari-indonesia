@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sehari Indonesia dalam Angka — Statistik Nasional</title>
+<meta name="description" content="Sehari Indonesia dalam Angka: PDB, penduduk, kemiskinan, dan IPM Indonesia dibaca lewat 24 jam — dari dini hari sampai tengah malam. Data BPS, SUPAS 2025, dan SSGI 2024.">
+<link rel="stylesheet" href="tampilan.css">
+</head>
+<body>
+<header class="navigasi">
+  <a class="logo" href="#hari">Sehari <b>Indonesia</b> dalam Angka</a>
+  <nav aria-label="Navigasi utama">
+    <a href="#hari">Sehari</a>
+    <a href="#kuis">Kuis</a>
+    <a href="#pustaka">Pustaka</a>
+    <a href="#provinsi">Provinsi</a>
+    <a href="#metode">Metode</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HARI ============ -->
+  <section id="hari" class="hero" aria-label="Sehari Indonesia dalam Angka">
+    <p class="kicker">Statistik nasional · BPS · SUPAS 2025 · SSGI 2024</p>
+    <h1>Sehari <span>Indonesia</span> dalam Angka</h1>
+    <p class="lede">Indonesia tidak berhenti berhitung. Dalam 24 jam, ekonomi senilai triliunan rupiah berputar,
+      ekspor dan impor melintasi pelabuhan, dan negeri bertambah ribuan jiwa. Geser jamnya —
+      lihat apa yang terjadi di setiap bagian hari, semuanya bersumber dan bisa dilacak.</p>
+
+    <div class="hero-angka">
+      <div class="hero-stat"><p id="hero-pdb">Rp22.139 triliun</p><p>PDB 2024 (BPS)</p></div>
+      <div class="hero-stat"><p id="hero-penduduk">284,7 juta jiwa</p><p>Penduduk (SUPAS 2025)</p></div>
+      <div class="hero-stat"><p id="hero-miskin">8,47%</p><p>Penduduk miskin, Mar 2025 (BPS)</p></div>
+      <div class="hero-stat"><p id="hero-ipm">75,02</p><p>IPM 2024 (BPS)</p></div>
+    </div>
+
+    <div class="garis-waktu" id="garis-jam" role="group" aria-label="Garis waktu 24 jam"></div>
+
+    <div class="scrubber-bungkus">
+      <label for="scrubber-jam">Geser jam — pukul berapa Indonesia sekarang?</label>
+      <input type="range" id="scrubber-jam" min="0" max="23" step="1" value="9" aria-label="Pilih jam 0 sampai 23">
+    </div>
+    <p class="label-jam" id="label-jam" aria-live="polite">Jam 09.00 — Siang</p>
+
+    <div class="grid-hari" id="kartu-hari"></div>
+
+    <p class="catatan-rumus" id="catatan-rumus"></p>
+  </section>
+
+  <!-- ============ KUIS ============ -->
+  <section id="kuis" aria-label="Kuis Tebak Angka">
+    <p class="kicker">Uji dirimu</p>
+    <h2>Tebak Angka</h2>
+    <p class="lede">Lima soal tentang angka Indonesia. Setiap jawaban langsung dijelaskan — lengkap dengan sumber dan tahunnya.</p>
+    <div id="wadah-kuis"></div>
+  </section>
+
+  <!-- ============ PUSTAKA ============ -->
+  <section id="pustaka" aria-label="Pustaka statistik">
+    <p class="kicker">Pustaka</p>
+    <h2>Enam Bab tentang Indonesia</h2>
+    <p class="lede">Dari penduduk sampai satu dekade perubahan. Setiap bab punya grafik, angka kunci, dan satu kalimat tentang apa artinya.</p>
+    <div id="daftar-bab"></div>
+  </section>
+
+  <!-- ============ PROVINSI ============ -->
+  <section id="provinsi" aria-label="Penjelajah provinsi">
+    <p class="kicker">Jelajahi daerah</p>
+    <h2>38 Provinsi, Satu Indonesia</h2>
+    <p class="lede">Cari provinsimu, urutkan menurut ukuran apa pun, klik untuk detail, atau centang dua provinsi untuk membandingkannya langsung.</p>
+    <div id="penjelajah-provinsi"></div>
+  </section>
+
+  <!-- ============ METODE ============ -->
+  <section id="metode" aria-label="Metode dan sumber">
+    <p class="kicker">Transparansi</p>
+    <h2>Metode &amp; Sumber</h2>
+    <div class="metode-kotak">
+      <h3>Dari mana angka-angka ini?</h3>
+      <ul class="daftar-sumber">
+        <li><strong>BPS (Badan Pusat Statistik)</strong> — Berita Resmi Statistik dan publikasi resmi: PDB, ekspor-impor, kemiskinan, pengangguran, IPM, inflasi, dan pertumbuhan ekonomi.</li>
+        <li><strong>SUPAS 2025 (BPS)</strong> — Survei Penduduk Antar Sensus: jumlah dan sebaran penduduk, struktur umur.</li>
+        <li><strong>Kemenkes — SSGI 2024</strong> — Survei Status Gizi Indonesia: prevalensi stunting balita.</li>
+        <li><strong>Bank Indonesia</strong> — Statistik Ekonomi dan Keuangan Indonesia (SEKI): pelengkap data perdagangan dan keuangan.</li>
+      </ul>
+    </div>
+    <div class="metode-kotak">
+      <h3>Bagaimana rata-rata "per jam" dihitung?</h3>
+      <p>Semua angka "per jam", "per hari", dan "per 4 jam" di situs ini adalah <strong>rata-rata aritmetik dari total tahunan</strong> — bukan pengukuran langsung tiap jam. Rumusnya: rata-rata per jam = total tahunan ÷ 8.760 jam; rata-rata per hari = total tahunan ÷ 365 hari. Contoh: PDB Rp22.139 triliun ÷ 8.760 = Rp2,53 triliun/jam. Angka-angka ini selalu diberi label "rata-rata dari total tahunan" di sampingnya.</p>
+    </div>
+    <div class="metode-kotak">
+      <h3>Angka provinsi</h3>
+      <p>Semua angka provinsi adalah <strong>estimasi yang dibulatkan</strong> untuk keperluan perbandingan, dan selalu diberi label "estimasi". Angka resmi per provinsi diterbitkan BPS dan bisa berbeda.</p>
+    </div>
+    <div class="metode-kotak">
+      <h3>Cara mengutip</h3>
+      <p>Sebutkan angka, sumber, dan tahunnya — contoh: "PDB Indonesia 2024 sebesar Rp22.139 triliun (BPS, 2024)" atau "Prevalensi stunting balita 19,8% (SSGI, Kemenkes, 2024)". Untuk rata-rata turunan, tambahkan: "rata-rata dari total tahunan".</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Sehari Indonesia dalam Angka — data: BPS, SUPAS 2025, Kemenkes (SSGI 2024), Bank Indonesia. Angka provinsi adalah estimasi.</p>
+</footer>
+
+<script type="module" src="utama.js"></script>
+</body>
+</html>

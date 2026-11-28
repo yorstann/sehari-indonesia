@@ -1,0 +1,327 @@
+/* tampilan.css — Sehari Indonesia dalam Angka.
+   Gelap indigo malam ke hari: latar #0B1026 → #141B3D, aksen amber #F5B544,
+   ungu #7C6FF0, teks terang #EDEFF7. Sistem font saja, tanpa font eksternal. */
+
+:root {
+  --latar: #0b1026;
+  --latar-2: #141b3d;
+  --latar-3: #1c2450;
+  --teks: #edeff7;
+  --teks-redup: #9aa3c7;
+  --amber: #f5b544;
+  --ungu: #7c6ff0;
+  --oranye: #f08a3c;
+  --garis: rgba(237, 239, 247, 0.14);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, var(--latar) 0%, var(--latar-2) 60%, var(--latar) 100%);
+  color: var(--teks);
+  line-height: 1.6;
+}
+
+a { color: var(--amber); }
+a:hover { color: #ffc95e; }
+
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.5rem; }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 0.75rem; }
+
+header.navigasi {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.8rem 1.25rem;
+  background: rgba(11, 16, 38, 0.92);
+  border-bottom: 1px solid var(--garis);
+  backdrop-filter: blur(6px);
+}
+
+.logo { font-weight: 800; font-size: 1.1rem; color: var(--teks); text-decoration: none; }
+.logo b { color: var(--amber); }
+header.navigasi nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-left: auto; }
+header.navigasi nav a { color: var(--teks-redup); text-decoration: none; font-weight: 600; }
+header.navigasi nav a:hover { color: var(--amber); }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+section { padding: 3rem 0 1rem; scroll-margin-top: 4.5rem; }
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 0.5rem;
+}
+
+.lede { font-size: 1.15rem; color: var(--teks-redup); max-width: 62ch; }
+.lede strong { color: var(--teks); }
+
+/* --- Hero --- */
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.75rem; }
+.hero h1 span { color: var(--amber); }
+
+.hero-angka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0;
+}
+.hero-stat {
+  background: var(--latar-3);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+.hero-stat p:first-child { font-size: 1.7rem; font-weight: 800; color: var(--amber); margin-bottom: 0.15rem; }
+.hero-stat p:last-child { color: var(--teks-redup); margin: 0; font-size: 0.95rem; }
+
+/* Garis waktu 24 jam: malam indigo → fajar ungu → siang amber → senja oranye → malam. */
+.garis-waktu {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  height: 54px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(90deg,
+    #0b1026 0%, #1a1f4d 12%, #5b4bc4 25%, #f5b544 42%,
+    #f5b544 58%, #f08a3c 70%, #5b4bc4 84%, #0b1026 100%);
+  border: 1px solid var(--garis);
+}
+.centang-jam {
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(237, 239, 247, 0.25);
+  color: rgba(237, 239, 247, 0.85);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+.centang-jam:first-child { border-left: none; }
+.centang-jam.dalam-bagian { background: rgba(255, 255, 255, 0.14); }
+.centang-jam.aktif { background: rgba(245, 181, 68, 0.55); color: #0b1026; }
+
+.scrubber-bungkus { margin: 1.25rem 0 0.5rem; }
+.scrubber-bungkus label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+input[type="range"] { width: 100%; accent-color: var(--amber); height: 28px; cursor: pointer; }
+.label-jam { font-size: 1.05rem; color: var(--teks); background: var(--latar-3); border: 1px solid var(--garis); border-radius: var(--radius); padding: 0.75rem 1rem; }
+.label-jam::first-letter { color: var(--amber); }
+
+/* --- Kartu bagian hari --- */
+.grid-hari {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.kartu-hari {
+  background: var(--latar-2);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.kartu-hari:hover { transform: translateY(-2px); }
+.kartu-hari.aktif { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(245, 181, 68, 0.35); }
+.kartu-hari:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.jam-kartu { color: var(--amber); font-weight: 800; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
+.suasana { color: var(--teks-redup); font-style: italic; }
+.angka-kartu { margin: 0.75rem 0; }
+.angka-item { padding: 0.45rem 0; border-top: 1px solid var(--garis); }
+.angka-item dt { color: var(--teks-redup); font-size: 0.9rem; }
+.angka-item dd { margin: 0; font-size: 1.45rem; font-weight: 800; color: var(--teks); }
+.angka-item dd.sumber-mini { font-size: 0.8rem; font-weight: 400; }
+.tag-rata {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  vertical-align: middle;
+}
+.terjadi { font-size: 0.95rem; color: var(--teks-redup); }
+.terjadi strong { color: var(--teks); }
+.sumber-mini { color: var(--teks-redup); font-size: 0.8rem; }
+.catatan-rumus {
+  margin-top: 1.5rem;
+  background: var(--latar-3);
+  border-left: 4px solid var(--ungu);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.1rem;
+  font-size: 0.92rem;
+  color: var(--teks-redup);
+}
+
+/* --- Kuis --- */
+.kuis-intro { color: var(--teks-redup); }
+.soal {
+  background: var(--latar-2);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.soal-nomor { color: var(--amber); font-size: 0.85rem; display: block; margin-bottom: 0.2rem; }
+.pilihan { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.pilihan-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.pilihan-item:hover { border-color: var(--ungu); }
+.pilihan-item input { accent-color: var(--amber); width: 1.1rem; height: 1.1rem; }
+.pilihan-item.benar { border-color: #4ade80; background: rgba(74, 222, 128, 0.12); }
+.pilihan-item.salah { border-color: #f87171; background: rgba(248, 113, 113, 0.12); }
+.penjelasan { margin-top: 0.75rem; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--latar-3); }
+.penjelasan-benar { border-left: 4px solid #4ade80; }
+.hasil-kuis { text-align: center; background: var(--latar-3); border: 1px solid var(--amber); border-radius: var(--radius); padding: 1.25rem; margin: 1rem 0; }
+.skor-besar { font-size: 2.6rem; font-weight: 800; color: var(--amber); margin: 0; }
+.skor-pesan { font-size: 1.2rem; margin: 0.25rem 0 0; }
+.tombol {
+  background: var(--amber);
+  color: #0b1026;
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.tombol:hover { background: #ffc95e; }
+
+/* --- Pustaka --- */
+.bab {
+  background: var(--latar-2);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+.bab-kepala { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.bab-nomor {
+  background: var(--ungu);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+.bab h4 { margin-top: 1.25rem; color: var(--amber); }
+.bab-teks { color: var(--teks-redup); }
+.angka-kunci { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.kunci { background: var(--latar-3); border-radius: 10px; padding: 0.8rem; }
+.kunci-nilai { font-size: 1.5rem; font-weight: 800; color: var(--amber); margin: 0 0 0.15rem; }
+.kunci-label { margin: 0; font-size: 0.92rem; }
+.artinya {
+  background: rgba(124, 111, 240, 0.14);
+  border-left: 4px solid var(--ungu);
+  border-radius: 0 10px 10px 0;
+  padding: 0.9rem 1rem;
+  margin-top: 1rem;
+}
+.sumber-bab { color: var(--teks-redup); font-size: 0.85rem; margin-top: 0.75rem; }
+.catatan-grafik { color: var(--teks-redup); font-size: 0.85rem; }
+canvas { width: 100%; display: block; }
+.legenda { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; }
+.legenda-amber { background: var(--amber); }
+.legenda-ungu { background: var(--ungu); }
+.tabel-dekade, .tabel-provinsi, .tabel-banding { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tabel-dekade th, .tabel-dekade td, .tabel-banding th, .tabel-banding td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--garis); text-align: left; }
+.tabel-dekade th, .tabel-banding th { color: var(--amber); }
+
+/* --- Provinsi --- */
+.catatan-estimasi {
+  background: rgba(245, 181, 68, 0.1);
+  border: 1px solid rgba(245, 181, 68, 0.5);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+}
+.provinsi-kontrol { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1rem 0; }
+.cari-label { font-weight: 700; display: grid; gap: 0.35rem; min-width: 260px; flex: 1; }
+.cari-label input {
+  background: var(--latar-3);
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.cari-label input::placeholder { color: var(--teks-redup); }
+.petunjuk { color: var(--teks-redup); font-size: 0.9rem; margin: 0; max-width: 52ch; }
+.provinsi-tabel-bungkus { overflow-x: auto; border: 1px solid var(--garis); border-radius: var(--radius); }
+.tabel-provinsi th, .tabel-provinsi td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--garis); text-align: left; white-space: nowrap; }
+.tabel-provinsi tbody tr { cursor: pointer; }
+.tabel-provinsi tbody tr:hover { background: rgba(124, 111, 240, 0.12); }
+.tabel-provinsi tr.baris-aktif { background: rgba(245, 181, 68, 0.12); }
+.tombol-urut { background: none; border: none; color: var(--amber); font: inherit; font-weight: 700; cursor: pointer; padding: 0; text-align: left; }
+.kolom-centang { width: 2.2rem; }
+.kolom-centang input { accent-color: var(--amber); width: 1.1rem; height: 1.1rem; cursor: pointer; }
+.hitung { color: var(--teks-redup); font-size: 0.9rem; }
+.panel-banding, .panel-detail {
+  background: var(--latar-2);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  margin: 1rem 0;
+}
+.panel-banding h4, .panel-detail h4 { color: var(--amber); }
+.tabel-banding td.menang { font-weight: 800; color: var(--amber); }
+.peringatan { color: #f87171; font-weight: 700; }
+.tag-estimasi {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  vertical-align: middle;
+}
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 0.75rem 0 1rem; }
+.detail-nilai { font-size: 1.5rem; font-weight: 800; color: var(--amber); margin-bottom: 0.2rem; }
+.detail-grid p:last-child { color: var(--teks-redup); font-size: 0.92rem; }
+
+/* --- Metode & kaki --- */
+.daftar-sumber { padding-left: 1.2rem; }
+.daftar-sumber li { margin-bottom: 0.4rem; }
+.metode-kotak { background: var(--latar-2); border: 1px solid var(--garis); border-radius: var(--radius); padding: 1.2rem 1.4rem; margin-bottom: 1rem; }
+footer { border-top: 1px solid var(--garis); padding: 2rem 1.25rem; text-align: center; color: var(--teks-redup); font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  h2 { font-size: 1.55rem; }
+  .hero-angka { grid-template-columns: 1fr 1fr; }
+  .hero-stat p:first-child { font-size: 1.3rem; }
+  .centang-jam { font-size: 0.55rem; }
+  section { padding: 2rem 0 0.5rem; }
+}
