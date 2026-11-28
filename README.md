@@ -1,8 +1,8 @@
 # Sehari Indonesia dalam Angka
 
-![Bounty](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)
-![Rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/yorstann/sehari-indonesia/rank.svg)
-![Reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/yorstann/sehari-indonesia/reward.svg)
+[![make.fun · best-national-statistics-site-20261126-0539](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/yorstann/sehari-indonesia/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/yorstann/sehari-indonesia/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
 
 Statistik nasional Indonesia dibaca lewat 24 jam: dari dini hari sampai tengah malam,
 setiap bagian hari menampilkan angka-angka besar yang bersumber — PDB, ekspor-impor,
