@@ -279,7 +279,9 @@ canvas { width: 100%; display: block; }
 .cari-label input::placeholder { color: var(--teks-redup); }
 .petunjuk { color: var(--teks-redup); font-size: 0.9rem; margin: 0; max-width: 52ch; }
 .provinsi-tabel-bungkus { overflow-x: auto; border: 1px solid var(--garis); border-radius: var(--radius); }
-.tabel-provinsi th, .tabel-provinsi td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--garis); text-align: left; white-space: nowrap; }
+.tabel-provinsi th, .tabel-provinsi td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--garis); text-align: left; }
+.tabel-provinsi th { white-space: normal; font-size: 0.9rem; }
+.tabel-provinsi td { white-space: nowrap; }
 .tabel-provinsi tbody tr { cursor: pointer; }
 .tabel-provinsi tbody tr:hover { background: rgba(124, 111, 240, 0.12); }
 .tabel-provinsi tr.baris-aktif { background: rgba(245, 181, 68, 0.12); }
